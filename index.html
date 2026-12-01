@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e6">
+  <title>6×6 オセロ — Astraと対局</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="match">
+    <header class="match-header">
+      <div class="match-title">
+        <h1><span>6×6</span> オセロ</h1>
+        <p>Astraが設計したAIと対局</p>
+      </div>
+      <button id="restart" class="restart" type="button">新しい対局</button>
+    </header>
+
+    <div class="game">
+      <section class="play" aria-label="対局盤">
+        <div class="board-frame">
+          <div class="columns" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+          <div class="rows" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          <div id="board" class="board" role="group" aria-label="6×6のオセロ盤"></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="対局情報">
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true">
+          <span id="status-mark" class="status-mark" aria-hidden="true"></span>
+          <div><strong id="status-title">準備中</strong><p id="status-detail">AIの重みを読み込んでいます。</p></div>
+        </div>
+
+        <div class="scores" aria-label="石数">
+          <div id="black-score" class="score">
+            <span class="disc black" aria-hidden="true"></span>
+            <span><span class="score-color">黒</span><small id="black-owner">あなた</small></span>
+            <strong id="black-count">2</strong>
+          </div>
+          <div id="white-score" class="score">
+            <span class="disc white" aria-hidden="true"></span>
+            <span><span class="score-color">白</span><small id="white-owner">Astra</small></span>
+            <strong id="white-count">2</strong>
+          </div>
+        </div>
+
+        <fieldset class="colors">
+          <legend>あなたの色</legend>
+          <div class="color-options">
+            <label><input type="radio" name="color" value="1" checked><span>黒（先手）</span></label>
+            <label><input type="radio" name="color" value="-1"><span>白（後手）</span></label>
+          </div>
+        </fieldset>
+
+        <section class="history" aria-labelledby="history-title">
+          <h2 id="history-title">棋譜</h2>
+          <p id="history-empty">着手するとここに表示されます。</p>
+          <ol id="history-list"></ol>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="engine-note">Astraの局面評価関数 · αβ探索・6手読み</footer>
+  </main>
+</body>
+</html>
