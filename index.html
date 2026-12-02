@@ -63,10 +63,15 @@
       </aside>
     </div>
 
-    <footer class="engine-note">
-      <span>Astraの局面評価関数 · αβ探索・6手読み</span>
-      <a href="./logs.html">Astraの実験ログを読む</a>
-    </footer>
+    <section class="match-background" aria-labelledby="match-background-title">
+      <h2 id="match-background-title">この対戦について</h2>
+      <p>言語モデルは、ゲームを打つニューラルネットワークの重みを直接設計できるのでしょうか。囲碁の研究を参考に、6×6オセロのルールとネットワークの構造をGPT-6.2 Astraに渡し、すべてゼロの状態から重みを組み立ててもらいました。この方法をWeight-Space Programmingと呼びます。</p>
+      <p>この対戦に使う重みは、Astraが練習対局や局面評価の結果を計10回確認できる条件で作りました。対局中は、ブラウザ内で石を置く手を最大6手先まで読み、ネットワークで盤面の有利さを採点して着手を選びます。</p>
+      <nav class="background-links" aria-label="実験の関連資料">
+        <a href="https://rikiyat.github.io/blog/weight-space-programming/#writing-a-go-algorithm" rel="noreferrer">参考にした囲碁の実験</a>
+        <a href="./logs.html">Astraの実験ログを読む</a>
+      </nav>
+    </section>
   </main>
 </body>
 </html>

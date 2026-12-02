@@ -177,7 +177,6 @@ button:focus-visible, input:focus-visible + span {
 }
 .history li .disc { width: 11px; }
 .history li strong { color: #29372d; font-weight: 620; }
-.engine-note { margin-top: 15px; color: var(--muted); font-size: .84rem; }
 
 @media (max-width: 770px) {
   .match { max-width: 600px; padding: 23px 16px; }
@@ -192,17 +191,30 @@ button:focus-visible, input:focus-visible + span {
   .status.thinking .status-mark { animation: none; }
 }
 
-.engine-note {
+.match-background {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(1.6rem, 4vw, 2.4rem);
+  padding-top: 1rem;
+}
+.match-background h2 { margin: 0 0 .55rem; font-size: 1.15rem; }
+.match-background p {
+  max-width: 46rem;
+  margin: 0 0 .7rem;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+.background-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: .25rem 1rem;
+  gap: .35rem 1rem;
+  font-size: .9rem;
 }
-.engine-note a, .logs a {
+.background-links a, .logs a {
   color: var(--green);
   text-underline-offset: .22em;
 }
-.engine-note a:focus-visible, .logs a:focus-visible, .logs summary:focus-visible {
+.background-links a:focus-visible, .logs a:focus-visible, .logs summary:focus-visible {
   outline: 3px solid #b65232;
   outline-offset: 3px;
 }
