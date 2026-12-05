@@ -287,3 +287,10 @@ button:focus-visible, input:focus-visible + span {
 .logs .board pre { margin: .15rem 0; line-height: 1.25; }
 .logs .final-answer { margin: 1.35rem 0 .1rem; padding: .7rem .9rem; background: #eef1e7; border-left: 4px solid var(--green); }
 .logs .final-answer h3 { margin: 0 0 .45rem; }
+.logs .summary-group > summary { border-left: 3px solid var(--green); }
+.logs .summary-preview { display: inline-block; color: var(--muted); font-size: .85rem; margin-left: .45rem; }
+.logs .reasoning-list { margin: .45rem 0 .2rem; padding-left: 1.4rem; }
+.logs .reasoning-list li { padding: .35rem 0; }
+.logs .reasoning-list li + li { border-top: 1px solid var(--line); }
+.logs .reasoning-original { display: block; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.logs .reasoning-list li:target { outline: 2px solid var(--green); outline-offset: 2px; }

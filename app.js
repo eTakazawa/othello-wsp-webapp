@@ -134,7 +134,9 @@ function render(next) {
 }
 
 async function asset(name) {
-  const response = await fetch(new URL(name, import.meta.url));
+  const url = new URL(name, import.meta.url);
+  if (name === "./engine.wasm") url.search = new URL(import.meta.url).search;
+  const response = await fetch(url);
   if (!response.ok) throw new Error(`AIの読み込みに失敗しました（HTTP ${response.status}）。`);
   return response;
 }
